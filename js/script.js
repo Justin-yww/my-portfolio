@@ -518,6 +518,72 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  const timeline = document.querySelector(".journey-layout .timeline");
+  if (timeline) {
+    const rail = timeline.querySelector(".timeline-rail");
+    const progress = timeline.querySelector(".timeline-progress");
+    const items = Array.from(timeline.querySelectorAll(".timeline-item"));
+    const dots = items
+      .map((item) => item.querySelector(".timeline-dot"))
+      .filter(Boolean);
+
+    function placeRail() {
+      if (!rail || dots.length < 2) return;
+      const timelineRect = timeline.getBoundingClientRect();
+      const first = dots[0].getBoundingClientRect();
+      const last = dots[dots.length - 1].getBoundingClientRect();
+      const firstMid = first.top + first.height / 2;
+      const lastMid = last.top + last.height / 2;
+      rail.style.left = `${first.left + first.width / 2 - timelineRect.left}px`;
+      rail.style.top = `${firstMid - timelineRect.top}px`;
+      rail.style.height = `${Math.max(0, lastMid - firstMid)}px`;
+    }
+
+    function updateTimeline() {
+      placeRail();
+      if (!dots.length) return;
+      const trigger = window.scrollY + window.innerHeight * 0.42;
+      const first = dots[0].getBoundingClientRect();
+      const last = dots[dots.length - 1].getBoundingClientRect();
+      const railTop = first.top + first.height / 2 + window.scrollY;
+      const railBottom = last.top + last.height / 2 + window.scrollY;
+      const span = Math.max(1, railBottom - railTop);
+      const filled = Math.min(Math.max(trigger - railTop, 0), span);
+
+      if (progress && !prefersReducedMotion) {
+        progress.style.height = `${(filled / span) * 100}%`;
+      }
+
+      items.forEach((item, index) => {
+        const dot = dots[index];
+        if (!dot) return;
+        const mid =
+          dot.getBoundingClientRect().top + dot.offsetHeight / 2 + window.scrollY;
+        item.classList.toggle("is-active", mid <= trigger + 1);
+      });
+    }
+
+    if (prefersReducedMotion) {
+      items.forEach((item) => item.classList.add("is-active"));
+      if (progress) progress.style.height = "100%";
+      placeRail();
+      window.addEventListener("resize", placeRail);
+    } else {
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          updateTimeline();
+          ticking = false;
+        });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      updateTimeline();
+    }
+  }
+
   // Page load animation
   window.addEventListener("load", () => {
     document.body.classList.add("loaded");
