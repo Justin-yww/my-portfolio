@@ -111,7 +111,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=gobi-layered" />
+    <link rel="stylesheet" href="assets/css/style.css?v=editorial" />
   </head>
   <body>
     <!-- Navigation -->
@@ -143,15 +143,14 @@
       <div class="container">
         <div class="hero-content fade-in">
           <div class="hero-text">
+            <p class="hero-subtitle">Strategy • Data • Technology</p>
             <h1>Justin Yong</h1>
-            <p class="hero-subtitle">
-              Strategy • Data • Technology
+            <p class="hero-positioning">
+              Strategy to frame the problem.<br />
+              AI engineering to ship the solution.
             </p>
             <p class="hero-description">
-              Software Engineering graduate from Sunway University (Malaysia).
-              I enjoy working at the intersection of data and strategy, from AI &
-              data engineering at Khazanah Nasional Berhad, to strategy consulting 
-              at BCG Emeralds.
+              Building data & AI systems that start from the business decision.
             </p>
             <a href="projects.html" class="cta-button">View work</a>
           </div>
@@ -251,15 +250,17 @@
               </svg>
             </div>
             <div class="project-content">
-              <h3 class="project-title">
-                FINAL YEAR PROJECT - RE4AI Framework
-              </h3>
+              <div class="project-kicker">
+                <span class="project-index">01</span>
+                <div class="project-meta">
+                  <span class="project-tag">Final Year Project</span>
+                  <span class="project-tag">ML</span>
+                  <span class="project-tag">Kimi Moonshot-v1-8k</span>
+                </div>
+              </div>
+              <h3 class="project-title">RE4AI Framework</h3>
               <p class="project-description">
-                A lightweight, paradigm-agnostic RE traceability framework for
-                consumer ML web apps. It helps bidirectionally link
-                Requirement IDs to artefacts, and was validated on ShareLah, a
-                social expense app with receipt OCR, expense categorisation, and
-                spending forecast.
+                Links requirement IDs to ML artefacts, validated on ShareLah.
               </p>
               <div class="project-links">
                 <a
@@ -284,14 +285,19 @@
               </svg>
             </div>
             <div class="project-content">
-              <h3 class="project-title">
-                SHARELAH - Group Expense Tracking App
-              </h3>
+              <div class="project-kicker">
+                <span class="project-index">02</span>
+                <div class="project-meta">
+                  <span class="project-tag">Next.js</span>
+                  <span class="project-tag">Supabase</span>
+                  <span class="project-tag">Groq</span>
+                  <span class="project-tag">Qwen 3.6</span>
+                </div>
+              </div>
+              <h3 class="project-title">ShareLah</h3>
               <p class="project-description">
-                A Malaysian group expense app for splitting bills, tracking
-                balances, and settling up with friends. Snap a receipt to
-                auto-fill merchant, amount, category, and payment method, then
-                split evenly, by person, or by line item.
+                Splits bills from a receipt photo, evenly, by person, or by
+                line item.
               </p>
               <div class="project-links">
                 <a
@@ -324,14 +330,17 @@
               </svg>
             </div>
             <div class="project-content">
-              <h3 class="project-title">
-                GRABBUDDY - AI-Powered Merchant Dashboard & Chatbot
-              </h3>
+              <div class="project-kicker">
+                <span class="project-index">03</span>
+                <div class="project-meta">
+                  <span class="project-tag">AI</span>
+                  <span class="project-tag">Hackathon</span>
+                  <span class="project-tag">Mistral 7B</span>
+                </div>
+              </div>
+              <h3 class="project-title">GrabBuddy</h3>
               <p class="project-description">
-                GrabBuddy is an AI-powered chatbot developed during UMHackathon
-                2025 to support Grab merchants with real-time insights,
-                personalised recommendations, and operational alerts. Its LLM
-                engine is built with Mistral 7B.
+                Real-time Grab merchant insights, built at UMHackathon 2025.
               </p>
               <div class="project-links">
                 <a
@@ -376,23 +385,29 @@
 
         <div class="gallery-preview-track fade-in">
           <a href="gallery.html" class="gallery-card">
-            <picture>
-              <source
-                type="image/webp"
-                srcset="assets/img/img_BCGEmeralds-400.webp 400w, assets/img/img_BCGEmeralds-800.webp 800w"
-                sizes="(max-width: 768px) 85vw, 340px"
-              />
-              <img
-                src="assets/img/img_BCGEmeralds.jpg"
-                alt="BCG Emeralds Programme 2026"
-                width="1200"
-                height="800"
-                loading="lazy"
-                decoding="async"
-                data-fullsrc="assets/img/img_BCGEmeralds-1200.webp"
-              />
-            </picture>
-            <div class="gallery-card-caption">
+            <div class="gallery-card-media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/img/img_BCGEmeralds-400.webp 400w, assets/img/img_BCGEmeralds-800.webp 800w"
+                  sizes="(max-width: 768px) 85vw, 340px"
+                />
+                <img
+                  src="assets/img/img_BCGEmeralds.jpg"
+                  alt="BCG Emeralds Programme 2026"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  data-fullsrc="assets/img/img_BCGEmeralds-1200.webp"
+                />
+              </picture>
+            </div>
+            <div class="gallery-card-body">
+              <div class="gallery-stat">
+                <span class="gallery-stat-figure">4 Weeks</span>
+                <span class="gallery-stat-label">KL Consulting Fellowship</span>
+              </div>
               <h3>BCG Emeralds Programme 2026</h3>
               <p>
                 A selective consulting fellowship with the Boston Consulting
@@ -401,53 +416,61 @@
             </div>
           </a>
           <a href="gallery.html" class="gallery-card">
-            <picture>
-              <source
-                type="image/webp"
-                srcset="assets/img/img_SunFest-400.webp 400w, assets/img/img_SunFest-800.webp 800w"
-                sizes="(max-width: 768px) 85vw, 340px"
-              />
-              <img
-                src="assets/img/img_SunFest.jpg"
-                alt="SunFest Opening Ceremony"
-                width="1200"
-                height="800"
-                loading="lazy"
-                decoding="async"
-                data-fullsrc="assets/img/img_SunFest-1200.webp"
-              />
-            </picture>
-            <div class="gallery-card-caption">
+            <div class="gallery-card-media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/img/img_SunFest-400.webp 400w, assets/img/img_SunFest-800.webp 800w"
+                  sizes="(max-width: 768px) 85vw, 340px"
+                />
+                <img
+                  src="assets/img/img_SunFest.jpg"
+                  alt="SunFest Opening Ceremony"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  data-fullsrc="assets/img/img_SunFest-1200.webp"
+                />
+              </picture>
+            </div>
+            <div class="gallery-card-body">
+              <div class="gallery-stat">
+                <span class="gallery-stat-figure">RM 12,000</span>
+                <span class="gallery-stat-label"
+                  >Raised for Community &amp; Women's Welfare</span
+                >
+              </div>
               <h3>SunFest 2025</h3>
-              <p>
-                An initiative that raised RM 12,000 for community projects and
-                women's welfare
-              </p>
+              <p>An initiative for community projects and women's welfare</p>
             </div>
           </a>
           <a href="gallery.html" class="gallery-card">
-            <picture>
-              <source
-                type="image/webp"
-                srcset="assets/img/img_LancasterSummer-400.webp 400w, assets/img/img_LancasterSummer-800.webp 800w"
-                sizes="(max-width: 768px) 85vw, 340px"
-              />
-              <img
-                src="assets/img/img_LancasterSummer.jpg"
-                alt="Lancaster Summer School 2024"
-                width="1200"
-                height="800"
-                loading="lazy"
-                decoding="async"
-                data-fullsrc="assets/img/img_LancasterSummer-1200.webp"
-              />
-            </picture>
-            <div class="gallery-card-caption">
+            <div class="gallery-card-media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/img/img_LancasterSummer-400.webp 400w, assets/img/img_LancasterSummer-800.webp 800w"
+                  sizes="(max-width: 768px) 85vw, 340px"
+                />
+                <img
+                  src="assets/img/img_LancasterSummer.jpg"
+                  alt="Lancaster Summer School 2024"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  data-fullsrc="assets/img/img_LancasterSummer-1200.webp"
+                />
+              </picture>
+            </div>
+            <div class="gallery-card-body">
+              <div class="gallery-stat">
+                <span class="gallery-stat-figure">3 Weeks</span>
+                <span class="gallery-stat-label">Full Chancellor's Scholarship</span>
+              </div>
               <h3>Lancaster Summer School 2024</h3>
-              <p>
-                A three-week summer programme covered fully by the Chancellor's
-                Scholarship
-              </p>
+              <p>A summer programme covered fully by the Chancellor's Scholarship</p>
             </div>
           </a>
         </div>
