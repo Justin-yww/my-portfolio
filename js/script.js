@@ -190,6 +190,32 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // ----- Projects page category filters -----
+  const projectFilterButtons = document.querySelectorAll(".project-filter");
+  const projectCards = document.querySelectorAll(
+    ".projects-page .project-card"
+  );
+
+  if (projectFilterButtons.length && projectCards.length) {
+    projectFilterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+
+        projectFilterButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("is-active", isActive);
+          b.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+
+        projectCards.forEach((card) => {
+          const match =
+            filter === "all" || card.dataset.category === filter;
+          card.hidden = !match;
+        });
+      });
+    });
+  }
+
   // ----- Interactive snap gallery -----
   const track = document.querySelector(".gallery-track");
   const filterButtons = document.querySelectorAll(".gallery-filter");

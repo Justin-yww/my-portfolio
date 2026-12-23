@@ -1699,8 +1699,172 @@ nav {
 }
 
 /* ===== PROJECTS / GALLERY / JOURNEY PAGES ===== */
-.projects-page {
+.page-header.page-header--compact {
+  padding: 88px 0 24px;
+}
+
+.page-header.page-header--compact .header-content h1 {
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  margin-bottom: 8px;
+}
+
+.page-header.page-header--compact .header-subtitle {
+  max-width: none;
+}
+
+.section.projects-page {
   background: var(--bg-primary);
+  padding: 28px 0 72px;
+  overflow: hidden;
+}
+
+.section.projects-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--accent-blue) 14%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 18px 18px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 48px,
+    #000 calc(100% - 48px),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 48px,
+    #000 calc(100% - 48px),
+    transparent
+  );
+}
+
+.projects-page .container {
+  position: relative;
+  z-index: 1;
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.project-filter {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-primary);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
+}
+
+.project-filter:hover {
+  color: var(--text-primary);
+  border-color: var(--border-secondary);
+}
+
+.project-filter.is-active {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #fff;
+}
+
+.projects-page .projects-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.projects-page .project-card {
+  height: 100%;
+}
+
+.projects-page .project-card[hidden] {
+  display: none;
+}
+
+.projects-page .project-content {
+  padding: 20px;
+  min-height: 0;
+}
+
+.projects-page .project-title {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.projects-page .project-description {
+  margin-bottom: 14px;
+  min-height: calc(2 * 1.65em);
+}
+
+.projects-page .project-meta {
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.projects-page .project-tag {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 3px 8px;
+  font-size: 0.68rem;
+}
+
+.projects-page .project-links {
+  margin-top: auto;
+  gap: 8px;
+}
+
+.projects-page .project-link {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 1023px) {
+  .projects-page .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header.page-header--compact {
+    padding: 76px 0 20px;
+  }
+
+  .page-header.page-header--compact .header-content h1,
+  .page-header.page-header--compact .header-subtitle {
+    text-align: left;
+  }
+
+  .page-header.page-header--compact .header-subtitle {
+    margin: 0;
+    padding: 0;
+  }
+
+  .section.projects-page {
+    padding: 20px 0 56px;
+  }
+}
+
+@media (max-width: 639px) {
+  .projects-page .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ===== JOURNEY / TIMELINE ===== */

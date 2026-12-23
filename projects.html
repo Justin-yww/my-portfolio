@@ -57,7 +57,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=cleanup" />
+    <link rel="stylesheet" href="assets/css/style.css?v=projects-index" />
   </head>
   <body>
     <!-- Navigation -->
@@ -81,14 +81,11 @@
     </nav>
 
     <!-- Projects Header -->
-    <section class="page-header">
+    <section class="page-header page-header--compact">
       <div class="container">
-        <div class="header-content fade-in">
+        <div class="header-content">
           <h1>All Projects</h1>
-          <p class="header-subtitle">
-            A comprehensive collection of my past projects, competitions, and
-            creative endeavours.
-          </p>
+          <p class="header-subtitle">A selection of things I've built, studied and designed.</p>
         </div>
       </div>
     </section>
@@ -96,32 +93,59 @@
     <!-- All Projects Section -->
     <section class="section projects-page">
       <div class="container">
-        <div class="projects-grid stagger-children">
-          <!-- PROJECT #1 — ShareLah -->
-          <div class="project-card fade-in">
-            <div class="project-image" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"
-                />
-                <path d="M8 7h8M8 11h8M8 15h5" />
-              </svg>
-            </div>
+        <div
+          class="project-filters"
+          role="group"
+          aria-label="Filter projects"
+        >
+          <button
+            type="button"
+            class="project-filter is-active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All (9)
+          </button>
+          <button
+            type="button"
+            class="project-filter"
+            data-filter="ai"
+            aria-pressed="false"
+          >
+            AI (4)
+          </button>
+          <button
+            type="button"
+            class="project-filter"
+            data-filter="finance"
+            aria-pressed="false"
+          >
+            Finance (2)
+          </button>
+          <button
+            type="button"
+            class="project-filter"
+            data-filter="other"
+            aria-pressed="false"
+          >
+            Other (3)
+          </button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- AI: ShareLah -->
+          <article class="project-card" data-category="ai">
             <div class="project-content">
-              <div class="project-kicker">
-                <span class="project-index">01</span>
-                <div class="project-meta">
-                  <span class="project-tag">Next.js</span>
-                  <span class="project-tag">Supabase</span>
-                  <span class="project-tag">Groq</span>
-                  <span class="project-tag">Qwen 3.6</span>
-                </div>
-              </div>
-              <h3 class="project-title">ShareLah</h3>
+              <h2 class="project-title">ShareLah</h2>
               <p class="project-description">
                 Splits bills from a receipt photo, evenly, by person, or by
                 line item.
               </p>
+              <div class="project-meta">
+                <span class="project-tag">Supabase</span>
+                <span class="project-tag">Qwen</span>
+                <span class="project-tag">Gemini</span>
+              </div>
               <div class="project-links">
                 <a
                   href="https://sharelah.app"
@@ -136,174 +160,47 @@
                   data-pdf-title="About ShareLah"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Introductory Deck</a
+                  >Deck</a
                 >
               </div>
             </div>
-          </div>
-          <!-- PROJECT #2 — Correlation Matrix Generator -->
-          <div class="project-card fade-in">
-            <div class="project-image" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <rect x="3" y="3" width="7" height="7" rx="0.5" />
-                <rect x="14" y="3" width="7" height="7" rx="0.5" />
-                <rect x="3" y="14" width="7" height="7" rx="0.5" />
-                <rect x="14" y="14" width="7" height="7" rx="0.5" />
-              </svg>
-            </div>
+          </article>
+
+          <!-- AI: RE4AI Framework -->
+          <article class="project-card" data-category="ai">
             <div class="project-content">
-              <div class="project-kicker">
-                <span class="project-index">02</span>
-                <div class="project-meta">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">Streamlit</span>
-                  <span class="project-tag">Pandas</span>
-                  <span class="project-tag">SciPy</span>
-                  <span class="project-tag">yFinance</span>
-                </div>
-              </div>
-              <h3 class="project-title">Correlation Matrix</h3>
-              <p class="project-description">
-                Maps correlations so similar tickers reveal concentration risk.
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://github.com/Justin-yww/Correlation-Matrix-Generator"
-                  class="project-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >GitHub Repo</a
-                >
-              </div>
-            </div>
-          </div>
-          <!-- PROJECT #3 — SEC13F Screener -->
-          <div class="project-card fade-in">
-            <div class="project-image" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M3 19V4.5M3 19h18" />
-                <path d="M7 17V10M12 17V7M17 17V11" />
-              </svg>
-            </div>
-            <div class="project-content">
-              <div class="project-kicker">
-                <span class="project-index">03</span>
-                <div class="project-meta">
-                  <span class="project-tag">Python</span>
-                  <span class="project-tag">Streamlit</span>
-                  <span class="project-tag">Pandas</span>
-                  <span class="project-tag">SEC EDGAR</span>
-                </div>
-              </div>
-              <h3 class="project-title">SEC 13F Screener</h3>
-              <p class="project-description">
-                Top buys, sells, and holding changes from SEC 13F filings.
-              </p>
-              <div class="project-links">
-                <a
-                  href="https://github.com/Justin-yww/SEC13F_Screener"
-                  class="project-link"
-                  target="_blank"
-                  >GitHub Repo</a
-                >
-              </div>
-            </div>
-          </div>
-          <!-- PROJECT #4 — Life Ontology -->
-          <div class="project-card fade-in">
-            <div class="project-image" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 8V4H8" />
-                <rect x="4" y="8" width="16" height="12" rx="2" />
-                <path d="M2 14h2M20 14h2" />
-                <path d="M9 13v2M15 13v2" />
-              </svg>
-            </div>
-            <div class="project-content">
-              <div class="project-kicker">
-                <span class="project-index">04</span>
-                <div class="project-meta">
-                  <span class="project-tag">Next.js</span>
-                  <span class="project-tag">Tavily</span>
-                  <span class="project-tag">Prisma</span>
-                  <span class="project-tag">AI SDK</span>
-                  <span class="project-tag">Data Modelling</span>              
-                </div>
-              </div>
-              <h3 class="project-title">Life Ontology</h3>
-              <p class="project-description">
-                Calculates stock versus retail, then finds cheaper Malaysian prices.
-              </p>
-              <div class="project-links">
-                <a
-                  href="assets/pdfs/projects/life_ontology.pdf"
-                  class="project-link js-pdf-preview"
-                  data-pdf-title="Life Ontology Slide Deck"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Slide Deck</a
-                >
-              </div>
-            </div>
-          </div>
-          <!-- PROJECT #5 — RE4AI Framework (FYP) -->
-          <div class="project-card fade-in">
-            <div class="project-image" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <rect x="4" y="3" width="11" height="18" rx="1.5" />
-                <path d="M7 8h5M7 12h5M7 16h3" />
-                <circle cx="19" cy="8" r="2" />
-                <circle cx="19" cy="16" r="2" />
-                <path d="M15 8h2M15 16h2" />
-              </svg>
-            </div>
-            <div class="project-content">
-              <div class="project-kicker">
-                <span class="project-index">05</span>
-                <div class="project-meta">
-                  <span class="project-tag">Final Year Project</span>
-                  <span class="project-tag">ML</span>
-                  <span class="project-tag">Kimi Moonshot-v1-8k</span>
-                </div>
-              </div>
-              <h3 class="project-title">RE4AI Framework</h3>
+              <h2 class="project-title">RE4AI Framework</h2>
               <p class="project-description">
                 Links requirement IDs to ML artefacts, validated on ShareLah.
               </p>
+              <div class="project-meta">
+                <span class="project-tag">Final Year Project</span>
+                <span class="project-tag">Kimi</span>
+              </div>
               <div class="project-links">
                 <a
                   href="https://fyp-justinyww.vercel.app/"
                   class="project-link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Scrollytelling Site</a
+                  >Site</a
                 >
               </div>
             </div>
-          </div>
-          <!-- PROJECT #6 — GrabBuddy -->
-          <div class="project-card fade-in">
-            <div class="project-image" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
-                />
-                <path d="M8 9h8M8 13h5" />
-              </svg>
-            </div>
+          </article>
+
+          <!-- AI: GrabBuddy -->
+          <article class="project-card" data-category="ai">
             <div class="project-content">
-              <div class="project-kicker">
-                <span class="project-index">06</span>
-                <div class="project-meta">
-                  <span class="project-tag">AI</span>
-                  <span class="project-tag">Hackathon</span>
-                  <span class="project-tag">Mistral 7B</span>
-                </div>
-              </div>
-              <h3 class="project-title">GrabBuddy</h3>
+              <h2 class="project-title">GrabBuddy</h2>
               <p class="project-description">
                 Real-time Grab merchant insights, built at UMHackathon 2025.
               </p>
+              <div class="project-meta">
+                <span class="project-tag">AI</span>
+                <span class="project-tag">Hackathon</span>
+                <span class="project-tag">Mistral 7B</span>
+              </div>
               <div class="project-links">
                 <a
                   href="assets/pdfs/projects/grab_buddy.pdf"
@@ -311,49 +208,112 @@
                   data-pdf-title="GrabBuddy Pitch Deck"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Pitch Deck</a
+                  >Deck</a
                 >
                 <a
                   href="https://drive.google.com/file/d/1PTccY9lC8m1wTwScuXYWoUTEUTTrKAK_/view?usp=drive_link"
                   class="project-link"
                   target="_blank"
-                  >System Architecture</a
+                  rel="noopener noreferrer"
+                  >Architecture</a
                 >
                 <a
                   href="https://github.com/Justin-yww/UMHackathon"
                   class="project-link"
                   target="_blank"
-                  >GitHub Repo</a
+                  rel="noopener noreferrer"
+                  >GitHub</a
                 >
               </div>
             </div>
-          </div>
-          <!-- PROJECT #7 — Safe Flame, Green Aim -->
-          <div class="project-card fade-in">
-            <div class="project-image" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <rect x="5.9" y="8.5" width="8.2" height="12.8" rx="2" />
-                <rect x="7.7" y="12.8" width="4.6" height="5.5" rx="0.4" />
-                <rect x="8.4" y="5.4" width="3.3" height="3.2" rx="0.4" />
-                <path d="M8.4 5.6 2 5 2 7.8 8.4 7.7Z" />
-                <path d="M11.7 5.6 18.9 2.6" />
-                <path d="M11.7 6.9C16.7 7.2 19.1 12 17.9 17.9" />
-                <path d="M17.3 16.8h4.8L19.7 21.5Z" />
-              </svg>
-            </div>
+          </article>
+
+          <!-- AI: Life Ontology -->
+          <article class="project-card" data-category="ai">
             <div class="project-content">
-              <div class="project-kicker">
-                <span class="project-index">07</span>
-                <div class="project-meta">
-                  <span class="project-tag">Community Engagement</span>
-                  <span class="project-tag">Fire Safety</span>
-                </div>
+              <h2 class="project-title">Life Ontology</h2>
+              <p class="project-description">
+                Calculates stock versus retail, then finds cheaper Malaysian
+                prices.
+              </p>
+              <div class="project-meta">
+                <span class="project-tag">Next.js</span>
+                <span class="project-tag">Tavily</span>
+                <span class="project-tag">AI SDK</span>
               </div>
-              <h3 class="project-title">Safe Flame, Green Aim</h3>
+              <div class="project-links">
+                <a
+                  href="assets/pdfs/projects/life_ontology.pdf"
+                  class="project-link js-pdf-preview"
+                  data-pdf-title="Life Ontology Slide Deck"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Deck</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Finance: Correlation Matrix -->
+          <article class="project-card" data-category="finance">
+            <div class="project-content">
+              <h2 class="project-title">Correlation Matrix</h2>
+              <p class="project-description">
+                Maps correlations so similar tickers reveal concentration risk.
+              </p>
+              <div class="project-meta">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Pandas</span>
+                <span class="project-tag">SciPy</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/Justin-yww/Correlation-Matrix-Generator"
+                  class="project-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Finance: SEC 13F Screener -->
+          <article class="project-card" data-category="finance">
+            <div class="project-content">
+              <h2 class="project-title">SEC 13F Screener</h2>
+              <p class="project-description">
+                Top buys, sells, and holding changes from SEC 13F filings.
+              </p>
+              <div class="project-meta">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Pandas</span>
+                <span class="project-tag">SEC EDGAR</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/Justin-yww/SEC13F_Screener"
+                  class="project-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Other: Safe Flame, Green Aim -->
+          <article class="project-card" data-category="other">
+            <div class="project-content">
+              <h2 class="project-title">Safe Flame, Green Aim</h2>
               <p class="project-description">
                 Raised fire-safety awareness for residents of Sunway Desa
                 Mentari.
               </p>
+              <div class="project-meta">
+                <span class="project-tag">Community</span>
+                <span class="project-tag">Fire Safety</span>
+              </div>
               <div class="project-links">
                 <a
                   href="assets/pdfs/projects/safe_flame_green_aim.pdf"
@@ -361,123 +321,54 @@
                   data-pdf-title="Safe Flame, Green Aim Slide Deck"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Slide Deck</a
+                  >Deck</a
                 >
               </div>
             </div>
-          </div>
-          <!-- PROJECT #8 — DriveSense -->
-          <div class="project-card fade-in">
-            <div class="project-image" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M2.9 16.9h18.2v-5.2l-2.6-6.5H5.5l-2.6 6.5v5.2z" />
-                <circle cx="6.15" cy="16.9" r="1.95" />
-                <circle cx="17.85" cy="16.9" r="1.95" />
-                <path d="M2.9 11.7h18.2" />
-              </svg>
-            </div>
+          </article>
+
+          <!-- Other: DriveSense -->
+          <article class="project-card" data-category="other">
             <div class="project-content">
-              <div class="project-kicker">
-                <span class="project-index">08</span>
-                <div class="project-meta">
-                  <span class="project-tag">UI/UX Design</span>
-                  <span class="project-tag">System Architecture</span>
-                  <span class="project-tag">Figma</span>
-                </div>
-              </div>
-              <h3 class="project-title">DriveSense</h3>
+              <h2 class="project-title">DriveSense</h2>
               <p class="project-description">
                 An in-car display from SEG 2202, with the interface and system
                 diagrams.
               </p>
+              <div class="project-meta">
+                <span class="project-tag">UI/UX</span>
+                <span class="project-tag">Figma</span>
+              </div>
               <div class="project-links">
                 <a
                   href="https://www.figma.com/proto/bizxjQJCgcbKqsy0JfpfAi/SEG-2202-Software-Engineering?page-id=0%3A1&node-id=66-614&starting-point-node-id=66%3A151&t=9yk6OvC1NpgpISMW-1"
                   class="project-link"
                   target="_blank"
-                  >Figma Prototype</a
+                  rel="noopener noreferrer"
+                  >Prototype</a
                 >
                 <a
                   href="https://drive.google.com/drive/folders/1CiCdR59OL5wOoyHTKzRQV0-2n6TlSLon?usp=sharing"
                   class="project-link"
                   target="_blank"
-                  >System Architecture</a
+                  rel="noopener noreferrer"
+                  >Architecture</a
                 >
               </div>
             </div>
-          </div>
-          <!-- PROJECT #9 — NutriQuest -->
-          <div class="project-card fade-in">
-            <div class="project-image" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                style="fill: var(--accent-blue); stroke: none"
-              >
-                <g
-                  transform="translate(12 12) scale(0.93) translate(-12 -12) translate(0 -2.1)"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M2.2 12.8C2.5 18.4 6.4 21.7 10.2 22L10.2 22.35C10.2 23.05 10.8 23.4 12 23.4C13.2 23.4 13.8 23.05 13.8 22.35L13.8 22C17.6 21.7 21.5 18.4 21.8 12.8H2.2ZM3.2 12.8C2.9 10.6 4.2 8.2 6.6 7.1C8.2 5.2 10.4 4.5 12 5C13.6 4.5 15.8 5.2 17.4 7.1C19.8 8.2 21.1 10.6 20.8 12.8H3.2ZM5.2 12.8C5.4 10.6 7.2 8.4 9.6 7.9C10.8 6.6 13.2 6.6 14.4 7.9C16.8 8.2 18.6 10.4 18.8 12.8H5.2Z"
-                  />
-                  <ellipse
-                    cx="9.1"
-                    cy="9.6"
-                    rx="1.05"
-                    ry="0.68"
-                    transform="rotate(-38 9.1 9.6)"
-                  />
-                  <ellipse
-                    cx="12.1"
-                    cy="8.4"
-                    rx="1.15"
-                    ry="0.72"
-                    transform="rotate(22 12.1 8.4)"
-                  />
-                  <ellipse
-                    cx="14.8"
-                    cy="9.4"
-                    rx="0.95"
-                    ry="0.62"
-                    transform="rotate(-18 14.8 9.4)"
-                  />
-                  <ellipse
-                    cx="8.3"
-                    cy="11.3"
-                    rx="1.1"
-                    ry="0.68"
-                    transform="rotate(-48 8.3 11.3)"
-                  />
-                  <ellipse
-                    cx="11.8"
-                    cy="11.1"
-                    rx="1.15"
-                    ry="0.68"
-                    transform="rotate(8 11.8 11.1)"
-                  />
-                  <ellipse
-                    cx="15.2"
-                    cy="11.2"
-                    rx="0.9"
-                    ry="0.58"
-                    transform="rotate(18 15.2 11.2)"
-                  />
-                </g>
-              </svg>
-            </div>
+          </article>
+
+          <!-- Other: NutriQuest -->
+          <article class="project-card" data-category="other">
             <div class="project-content">
-              <div class="project-kicker">
-                <span class="project-index">09</span>
-                <div class="project-meta">
-                  <span class="project-tag">Scala</span>
-                  <span class="project-tag">Java</span>
-                  <span class="project-tag">OOP</span>
-                </div>
-              </div>
-              <h3 class="project-title">NutriQuest</h3>
+              <h2 class="project-title">NutriQuest</h2>
               <p class="project-description">
                 Teaches nutrition in rural and urban settings, with a quiz.
               </p>
+              <div class="project-meta">
+                <span class="project-tag">Scala</span>
+                <span class="project-tag">Java</span>
+              </div>
               <div class="project-links">
                 <a
                   href="assets/pdfs/projects/nutriquest.pdf"
@@ -485,18 +376,18 @@
                   data-pdf-title="NutriQuest Pitch Deck"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Pitch Deck</a
+                  >Deck</a
                 >
                 <a
                   href="https://github.com/Justin-yww/nutriquest"
                   class="project-link"
                   target="_blank"
-                  >GitHub Repo</a
+                  rel="noopener noreferrer"
+                  >GitHub</a
                 >
               </div>
             </div>
-          </div>
-        
+          </article>
         </div>
       </div>
     </section>
