@@ -78,6 +78,10 @@ document.addEventListener("DOMContentLoaded", function () {
       clone.setAttribute("aria-hidden", "true");
       clone.setAttribute("tabindex", "-1");
       clone.removeAttribute("aria-label");
+      clone.querySelectorAll("img").forEach((img) => {
+        img.setAttribute("alt", "");
+        img.setAttribute("aria-hidden", "true");
+      });
       return clone;
     }
 
@@ -110,6 +114,10 @@ document.addEventListener("DOMContentLoaded", function () {
       duplicate.querySelectorAll("a").forEach((anchor) => {
         anchor.setAttribute("tabindex", "-1");
         anchor.removeAttribute("aria-label");
+      });
+      duplicate.querySelectorAll("img").forEach((img) => {
+        img.setAttribute("alt", "");
+        img.setAttribute("aria-hidden", "true");
       });
       experienceTrack.appendChild(duplicate);
 

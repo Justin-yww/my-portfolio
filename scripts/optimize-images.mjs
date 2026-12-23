@@ -1,26 +1,26 @@
 #!/usr/bin/env node
 /**
  * One-shot image optimization for the static portfolio.
- * Generates WebP variants + JPEG fallbacks, and rasterizes logo SVGs to PNG.
+ * Generates WebP variants + JPEG fallbacks next to each photo master.
  */
-import { readdir, unlink, mkdir, rm } from "node:fs/promises";
-import { join, parse, extname } from "node:path";
+import { readdir, unlink } from "node:fs/promises";
+import { join, parse, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const IMG_DIR = join(__dirname, "..", "assets", "img");
-
-const SKIP = new Set([
-  "favicon-32.png",
-  "apple-touch-icon.png",
-  "img_logo.png",
-]);
+const PHOTO_DIRS = [
+  join(IMG_DIR, "profile"),
+  join(IMG_DIR, "gallery", "milestones"),
+  join(IMG_DIR, "gallery", "professional"),
+  join(IMG_DIR, "gallery", "university"),
+  join(IMG_DIR, "gallery", "side-projects"),
+];
 
 const PHOTO_WIDTHS = [400, 800, 1200];
 const WEBP_QUALITY = 78;
 const JPEG_QUALITY = 80;
-const LOGO_WIDTH = 360;
 const PROFILE_WIDTH = 560;
 
 function baseName(filename) {
@@ -28,11 +28,12 @@ function baseName(filename) {
 }
 
 async function optimizePhoto(srcPath, name, isProfile) {
+  const outDir = dirname(srcPath);
   const widths = isProfile ? [PROFILE_WIDTH] : PHOTO_WIDTHS;
   const jpegW = isProfile ? PROFILE_WIDTH : 1200;
 
   for (const w of widths) {
-    const out = join(IMG_DIR, `${name}-${w}.webp`);
+    const out = join(outDir, `${name}-${w}.webp`);
     await sharp(srcPath)
       .rotate()
       .resize({ width: w, withoutEnlargement: true })
@@ -44,15 +45,15 @@ async function optimizePhoto(srcPath, name, isProfile) {
   // Write JPEG fallback to a distinct temp name first (macOS is
   // case-insensitive: Foo.JPG and Foo.jpg are the same path).
   const jpegName = `${name}.jpg`;
-  const jpegOut = join(IMG_DIR, jpegName);
-  const tmpOut = join(IMG_DIR, `${name}.opt.tmp.jpg`);
+  const jpegOut = join(outDir, jpegName);
+  const tmpOut = join(outDir, `${name}.opt.tmp.jpg`);
   await sharp(srcPath)
     .rotate()
     .resize({ width: jpegW, withoutEnlargement: true })
     .jpeg({ quality: JPEG_QUALITY, mozjpeg: true })
     .toFile(tmpOut);
 
-  const { rename, unlink } = await import("node:fs/promises");
+  const { rename } = await import("node:fs/promises");
   // If source collides with destination on case-insensitive FS, remove
   // the source path only after the temp file exists, then rename temp.
   try {
@@ -64,40 +65,32 @@ async function optimizePhoto(srcPath, name, isProfile) {
   console.log(`  jpeg  ${jpegName}`);
 }
 
-async function optimizeLogo(srcPath, name) {
-  const out = join(IMG_DIR, `${name}.png`);
-  await sharp(srcPath, { density: 144 })
-    .resize({ width: LOGO_WIDTH, withoutEnlargement: true })
-    .png({ compressionLevel: 9, palette: true })
-    .toFile(out);
-  console.log(`  png   ${name}.png`);
+async function collectPhotoSources() {
+  const sources = [];
+  for (const dir of PHOTO_DIRS) {
+    const files = await readdir(dir);
+    for (const file of files) {
+      if (/-\d+\.(webp|jpg|jpeg|png)$/i.test(file)) continue;
+      if (/\.webp$/i.test(file)) continue;
+      if (
+        /^profile\.(jpe?g|png)$/i.test(file) ||
+        /^img_.+\.(jpe?g|png)$/i.test(file)
+      ) {
+        sources.push(join(dir, file));
+      }
+    }
+  }
+  return sources;
 }
 
 async function main() {
-  const files = await readdir(IMG_DIR);
-
-  const photoSources = files.filter((file) => {
-    if (SKIP.has(file)) return false;
-    if (file.startsWith("logo-")) return false;
-    if (/-\d+\.(webp|jpg|jpeg|png)$/i.test(file)) return false;
-    if (/\.webp$/i.test(file)) return false;
-    // Masters: profile.* or img_*.{jpeg,jpg,JPG,png}
-    return (
-      /^profile\.(jpe?g|png)$/i.test(file) ||
-      /^img_.+\.(jpe?g|png)$/i.test(file)
-    );
-  });
-
-  const logos = files.filter(
-    (file) => file.startsWith("logo-") && file.endsWith(".svg")
-  );
-
+  const photoSources = await collectPhotoSources();
   console.log(`Optimizing ${photoSources.length} photos…`);
   const toRemove = [];
 
-  for (const file of photoSources) {
+  for (const srcPath of photoSources) {
+    const file = srcPath.split("/").pop();
     const clean = baseName(file);
-    const srcPath = join(IMG_DIR, file);
     const isProfile = clean === "profile";
 
     console.log(`\n${file}`);
@@ -107,30 +100,18 @@ async function main() {
       // do not delete the source after writing the .jpg fallback.
       const outJpg = `${clean}.jpg`;
       if (file.toLowerCase() !== outJpg.toLowerCase()) {
-        toRemove.push(file);
+        toRemove.push(srcPath);
       }
     } catch (err) {
       console.error(`  FAILED: ${err.message}`);
     }
   }
 
-  console.log(`\nOptimizing ${logos.length} logos…`);
-  for (const file of logos) {
-    const clean = baseName(file);
-    console.log(`\n${file}`);
-    try {
-      await optimizeLogo(join(IMG_DIR, file), clean);
-      toRemove.push(file);
-    } catch (err) {
-      console.error(`  FAILED: ${err.message}`);
-    }
-  }
-
   console.log("\nCleaning original masters…");
-  for (const file of toRemove) {
+  for (const srcPath of toRemove) {
     try {
-      await unlink(join(IMG_DIR, file));
-      console.log(`  removed ${file}`);
+      await unlink(srcPath);
+      console.log(`  removed ${srcPath}`);
     } catch {
       /* already gone */
     }
