@@ -111,7 +111,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=cleanup" />
+    <link rel="stylesheet" href="assets/css/style.css?v=hero-wave" />
   </head>
   <body>
     <!-- Navigation -->
@@ -170,6 +170,31 @@
           </div>
         </div>
       </div>
+
+      <svg
+        class="hero-wave"
+        viewBox="0 0 1440 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient
+            id="hero-wave-gradient"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="1"
+          >
+            <stop class="hero-wave-stop-top" offset="0%" />
+            <stop class="hero-wave-stop-bottom" offset="100%" />
+          </linearGradient>
+        </defs>
+        <path
+          fill="url(#hero-wave-gradient)"
+          d="M0,52 C240,18 480,18 720,52 C960,86 1200,86 1440,52 L1440,100 L0,100 Z"
+        />
+      </svg>
 
       <div class="hero-experience fade-in">
         <p class="hero-experience-label">Professional Experiences</p>
@@ -724,7 +749,7 @@
             </div>
             <div class="gallery-card-body">
               <div class="gallery-stat">
-                <span class="gallery-stat-figure">4 Week</span>
+                <span class="gallery-stat-figure">4-Week</span>
                 <span class="gallery-stat-label">KL Consulting Fellowship</span>
               </div>
               <h3>BCG Emeralds Programme 2026</h3>
