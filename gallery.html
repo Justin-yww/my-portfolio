@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add("js")</script>
     <title>Full Gallery | Justin Yong Wenn Weii</title>
 
     <!-- Meta Description -->
@@ -57,14 +58,14 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=cleanup" />
+    <link rel="stylesheet" href="assets/css/style.css?v=perf-ux" />
   </head>
   <body>
     <!-- Navigation -->
     <nav>
       <div class="nav-container">
         <a href="index.html" class="logo">
-          <img src="assets/img/brand/img_logo.png" alt="" width="28" height="28" />
+          <img src="assets/img/brand/img_logo-84.png" alt="" width="28" height="28" />
           JUSTIN YONG
         </a>
         <ul class="nav-links">
@@ -430,6 +431,37 @@
                 <p>
                   A selective consulting fellowship with the Boston Consulting Group
                   in their KL office
+                </p>
+              </div>
+            </article>
+
+            <article
+              id="gobi"
+              class="gallery-card"
+              data-category="professional"
+              data-title="Gobi Partners Internship"
+              data-description="An AI & Data intern with Gobi Partners, a venture capital firm"
+            >
+              <picture>
+              <source
+                type="image/webp"
+                srcset="assets/img/gallery/professional/img_GobiInternship-400.webp 400w, assets/img/gallery/professional/img_GobiInternship-800.webp 800w"
+                sizes="(max-width: 768px) 85vw, 340px"
+              />
+              <img
+                src="assets/img/gallery/professional/img_GobiInternship.jpg"
+                alt="Gobi Partners Internship"
+                width="1200"
+                height="896"
+                loading="lazy"
+                decoding="async"
+                data-fullsrc="assets/img/gallery/professional/img_GobiInternship-1200.webp"
+              />
+            </picture>
+              <div class="gallery-card-caption">
+                <h3>Gobi Partners Internship</h3>
+                <p>
+                  An AI & Data intern with Gobi Partners, a venture capital firm
                 </p>
               </div>
             </article>
@@ -915,6 +947,6 @@
     </div>
 
     <!--JavaScript -->
-    <script src="js/script.js"></script>
+    <script src="js/script.js?v=perf-ux"></script>
   </body>
 </html>

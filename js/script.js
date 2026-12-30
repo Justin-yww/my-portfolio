@@ -6,19 +6,36 @@
 */
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Smooth scrolling for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
+  const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), textarea, input, select, iframe, [tabindex]:not([tabindex="-1"])';
+
+  function getFocusable(container) {
+    return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+      (el) => !el.hasAttribute("disabled") && el.getClientRects().length > 0
+    );
+  }
+
+  function trapFocus(e, container) {
+    if (e.key !== "Tab") return;
+    const focusable = getFocusable(container);
+    if (!focusable.length) {
       e.preventDefault();
-      const target = document.querySelector(this.getAttribute("href"));
-      if (target) {
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-    });
-  });
+      container.focus?.();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    } else if (!container.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 
   // Mobile menu toggle
   const menuToggle = document.querySelector(".menu-toggle");
@@ -53,6 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open menu");
         document.body.classList.remove("menu-open");
+        menuToggle.focus();
       }
     });
   }
@@ -148,7 +166,10 @@ document.addEventListener("DOMContentLoaded", function () {
     whenImagesReady(buildMarquee);
 
     let resizeTimer;
+    let lastMarqueeWidth = window.innerWidth;
     window.addEventListener("resize", () => {
+      if (window.innerWidth === lastMarqueeWidth) return;
+      lastMarqueeWidth = window.innerWidth;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(buildMarquee, 150);
     });
@@ -378,6 +399,21 @@ document.addEventListener("DOMContentLoaded", function () {
         descEl.textContent = card.dataset.description || "";
         counterEl.textContent = `${currentIndex + 1} / ${cards.length}`;
 
+        const neighborIndexes = [
+          (currentIndex - 1 + cards.length) % cards.length,
+          (currentIndex + 1) % cards.length,
+        ];
+        neighborIndexes.forEach((neighborIndex) => {
+          const neighborImg = cards[neighborIndex].querySelector("img");
+          const src =
+            neighborImg?.dataset.fullsrc ||
+            neighborImg?.currentSrc ||
+            neighborImg?.src;
+          if (!src) return;
+          const preload = new Image();
+          preload.src = src;
+        });
+
         (closeBtn || modal).focus?.();
       }
 
@@ -431,6 +467,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (e.key === "Escape") closeLightbox();
         if (e.key === "ArrowLeft") showNext(-1);
         if (e.key === "ArrowRight") showNext(1);
+        trapFocus(e, modal);
       });
 
       // Touch swipe in lightbox
@@ -549,6 +586,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("keydown", (e) => {
       if (!pdfModal.classList.contains("active")) return;
       if (e.key === "Escape") closePdfModal();
+      trapFocus(e, pdfModal);
     });
   }
 
@@ -560,6 +598,83 @@ document.addEventListener("DOMContentLoaded", function () {
     const dots = items
       .map((item) => item.querySelector(".timeline-dot"))
       .filter(Boolean);
+
+    // Milestone dot figure in the intro: one row of 12 month dots per year,
+    // earliest year at the top. Milestone months are highlighted darker.
+    const growthSvg = document.querySelector(".journey-growth-dots");
+    const growthCount = document.querySelector(".journey-growth-count");
+    const MONTHS = [
+      "january",
+      "february",
+      "march",
+      "april",
+      "may",
+      "june",
+      "july",
+      "august",
+      "september",
+      "october",
+      "november",
+      "december",
+    ];
+    const yearRows = [];
+    const itemSlots = [];
+    if (growthCount) {
+      const years = items.filter((item) =>
+        item.querySelector(".timeline-year")?.textContent.trim()
+      ).length;
+      growthCount.textContent = String(years || items.length);
+    }
+    if (growthSvg && items.length) {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const pitch = 12;
+      const monthsPerYear = 12;
+      items.forEach((item) => {
+        const year = item.querySelector(".timeline-year")?.textContent.trim();
+        if (year || !yearRows.length) {
+          const row = yearRows.length;
+          const circles = [];
+          for (let month = 0; month < monthsPerYear; month += 1) {
+            const circle = document.createElementNS(SVG_NS, "circle");
+            circle.setAttribute("cx", String(month * pitch + pitch / 2));
+            circle.setAttribute("cy", String(row * pitch + pitch / 2));
+            circle.setAttribute("r", "4");
+            growthSvg.appendChild(circle);
+            circles.push(circle);
+          }
+          yearRows.push(circles);
+        }
+        const kicker = (
+          item.querySelector(".timeline-kicker")?.textContent || ""
+        ).toLowerCase();
+        const month = MONTHS.findIndex((name) => kicker.includes(name));
+        const row = yearRows.length - 1;
+        itemSlots.push({ row, month });
+        if (month >= 0) yearRows[row][month].classList.add("has-milestone");
+      });
+      const width = monthsPerYear * pitch;
+      const height = yearRows.length * pitch;
+      growthSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      // Render at the viewBox's own size so each dot stays 8px.
+      growthSvg.style.width = `${width}px`;
+      growthSvg.style.height = `${height}px`;
+    }
+
+    function syncGrowthDots(activeFlags) {
+      yearRows.forEach((circles, row) => {
+        const yearActive = itemSlots.some(
+          (slot, index) => slot.row === row && activeFlags[index]
+        );
+        circles.forEach((circle) => circle.classList.toggle("is-on", yearActive));
+      });
+      itemSlots.forEach((slot, index) => {
+        if (slot.month < 0) return;
+        yearRows[slot.row][slot.month].classList.toggle(
+          "is-milestone",
+          Boolean(activeFlags[index])
+        );
+      });
+    }
 
     function placeRail() {
       if (!rail || dots.length < 2) return;
@@ -588,17 +703,28 @@ document.addEventListener("DOMContentLoaded", function () {
         progress.style.height = `${(filled / span) * 100}%`;
       }
 
-      items.forEach((item, index) => {
+      const activeFlags = items.map((item, index) => {
         const dot = dots[index];
-        if (!dot) return;
+        if (!dot) return false;
         const mid =
           dot.getBoundingClientRect().top + dot.offsetHeight / 2 + window.scrollY;
-        item.classList.toggle("is-active", mid <= trigger + 1);
+        const active = mid <= trigger + 1;
+        item.classList.toggle("is-active", active);
+        return active;
       });
+      syncGrowthDots(activeFlags);
     }
 
     if (prefersReducedMotion) {
       items.forEach((item) => item.classList.add("is-active"));
+      yearRows.forEach((circles) => {
+        circles.forEach((circle) => {
+          circle.classList.add("is-on");
+          if (circle.classList.contains("has-milestone")) {
+            circle.classList.add("is-milestone");
+          }
+        });
+      });
       if (progress) progress.style.height = "100%";
       placeRail();
       window.addEventListener("resize", placeRail);
@@ -617,9 +743,4 @@ document.addEventListener("DOMContentLoaded", function () {
       updateTimeline();
     }
   }
-
-  // Page load animation
-  window.addEventListener("load", () => {
-    document.body.classList.add("loaded");
-  });
 });
